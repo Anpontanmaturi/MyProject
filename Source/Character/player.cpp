@@ -193,7 +193,7 @@ bool Player::InputJump()
 void Player::UpdateCharge(float elapsed_time)
 {
 	GamePad& game_pad = Input::Instance().GetGamePad();
-	if (game_pad.GetButton() & GamePad::BTN_B)
+	if (game_pad.GetButton() & GamePad::BTN_X)
 	{
 		charge_timer += elapsed_time;
 
@@ -215,7 +215,7 @@ void Player::UpdateCharge(float elapsed_time)
 	}
 	else
 	{
-		if (!(game_pad.GetButtonUp() & GamePad::BTN_B))
+		if (!(game_pad.GetButtonUp() & GamePad::BTN_X))
 		{
 			charge_timer = 0.0f;
 			color = DirectX::XMFLOAT4(1.0f, 1.0f, 1.0f, 1.0f);
@@ -261,7 +261,7 @@ bool Player::InputAttack()
 		}
 	};
 
-	if (game_pad.GetButtonDown() & GamePad::BTN_B)
+	if (game_pad.GetButtonDown() & GamePad::BTN_X)
 	{
 		DirectX::XMFLOAT3 pos{}, dir{};
 		CalculateLaunch(pos, dir);
@@ -273,7 +273,7 @@ bool Player::InputAttack()
 		return true;
 	}
 
-	if (game_pad.GetButtonUp() & GamePad::BTN_B)
+	if (game_pad.GetButtonUp() & GamePad::BTN_X)
 	{
 		if (charge_timer >= full_charge_time)
 		{
@@ -299,7 +299,7 @@ bool Player::InputDash()
 		return false;
 
 	GamePad& game_pad = Input::Instance().GetGamePad();
-	if (game_pad.GetButtonDown() & GamePad::BTN_X)
+	if (game_pad.GetButtonDown() & GamePad::BTN_B)
 	{
 		if (!IsGround() && dash_count <= 0)
 		{

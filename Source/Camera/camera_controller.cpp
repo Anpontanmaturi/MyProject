@@ -21,7 +21,7 @@ void CameraController::Update(float elapsed_time)
 		if (ax || ay)
 		{
 			// スティックの入力値に合わせてX軸とY軸を回転
-			angle.x += ay * speed;
+			angle.x += -ay * speed;
 			angle.y += ax * speed;
 
 			// X軸のカメラ回転を制限
