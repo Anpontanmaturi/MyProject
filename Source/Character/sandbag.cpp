@@ -26,7 +26,7 @@ Sandbag::~Sandbag() = default;
 
 Sandbag::Sandbag(ID3D11Device* device)
 {
-	const char* filename = ".\\Data\\Model\\Rob\\EnemyRob.fbx";
+	const char* filename = ".\\Data\\Model\\Rob\\Robko.fbx";
 	this->mesh = std::make_unique<SkinnedMesh>(device, filename, true, 0.0f, axis_system::rhs_y_up);
 	animator = std::make_unique<Animator>(this->mesh.get());
 	this->device = device;
