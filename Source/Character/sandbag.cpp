@@ -26,7 +26,7 @@ Sandbag::~Sandbag() = default;
 
 Sandbag::Sandbag(ID3D11Device* device)
 {
-	const char* filename = ".\\Data\\Model\\Jammo\\Jammo.fbx";
+	const char* filename = ".\\Data\\Model\\Rob\\EnemyRob.fbx";
 	this->mesh = std::make_unique<SkinnedMesh>(device, filename, true, 0.0f, axis_system::rhs_y_up);
 	animator = std::make_unique<Animator>(this->mesh.get());
 	this->device = device;
@@ -203,7 +203,7 @@ void Sandbag::IdleState::OnUpdate(float elapsed_time)
 
 void Sandbag::DamageState::OnEnter()
 {
-	owner->animator->Play("GetHit1", false);
+	//owner->animator->Play("GetHit1", false);
 }
 
 void Sandbag::DamageState::OnUpdate(float elapsed_time)
@@ -216,7 +216,7 @@ void Sandbag::DamageState::OnUpdate(float elapsed_time)
 
 void Sandbag::DeathState::OnEnter()
 {
-	owner->animator->Play("Death", false);
+	//owner->animator->Play("Death", false);
 }
 
 void Sandbag::DeathState::OnUpdate(float elapsed_time)
@@ -229,7 +229,7 @@ void Sandbag::DeathState::OnUpdate(float elapsed_time)
 
 void Sandbag::ReviveState::OnEnter()
 {
-	owner->animator->Play("Revive", false);
+	//owner->animator->Play("Revive", false);
 }
 
 void Sandbag::ReviveState::OnUpdate(float elapsed_time)
@@ -412,7 +412,7 @@ void Sandbag::ShotAttackState::OnUpdate(float elapsed_time)
 
 			DirectX::XMFLOAT3 shot_pos = // ”­ŽËˆÊ’u
 			{
-				pos.x, pos.y + ((owner->mesh->GetModelHeight() * owner->GetScale().y) * 0.15f), pos.z
+				pos.x, pos.y + ((owner->mesh->GetModelHeight() * owner->GetScale().y)), pos.z
 			};
 
 			target.y += 1.0f;

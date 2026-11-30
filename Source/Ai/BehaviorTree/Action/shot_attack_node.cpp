@@ -40,7 +40,7 @@ BTState ShotAttackNode::OnTick(BTContext& context, float elapsed_time)
 
 		DirectX::XMFLOAT3 shot_pos =
 		{
-			pos.x, pos.y + (owner->GetModelHeight() * owner->GetScale().y) * 0.15f, pos.z
+			pos.x, pos.y + (owner->GetModelHeight() * owner->GetScale().y), pos.z
 		};
 
 		target.y += 1.0f;
