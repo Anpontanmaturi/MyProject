@@ -118,14 +118,14 @@
       <Optimization>Disabled</Optimization>
       <PreprocessorDefinitions>USE_IMGUI;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <SDLCheck>true</SDLCheck>
-      <AdditionalIncludeDirectories>$(ProjectDir)ThirdParty\DirectXTK-main\Inc;$(ProjectDir)ThirdParty\FBX\FBX SDK\2020.3.1\include;$(ProjectDir)Source\;$(ProjectDir)ThirdParty\cereal-master\include;$(ProjectDir)ThirdParty\;$(ProjectDir)Common\</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)ThirdParty\DirectXTK-main\Inc;$(ProjectDir)ThirdParty\FBX\FBX SDK\2020.3.1\include;$(ProjectDir)Source\;$(ProjectDir)ThirdParty\cereal-master\include;$(ProjectDir)ThirdParty\;$(ProjectDir)Common\;$(ProjectDir)ThirdParty\Effekseer\include\Effekseer;$(ProjectDir)ThirdParty\Effekseer\include\EffekseerRendererCommon;$(ProjectDir)ThirdParty\Effekseer\include\EffekseerRendererDX11</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp17</LanguageStandard>
       <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>$(ProjectDir)ThirdParty\DirectXTK-main\Bin\Desktop_2019\x64\Debug;$(ProjectDir)ThirdParty\FBX\FBX SDK\2020.3.1\lib\vs2019\x64\debug</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(ProjectDir)ThirdParty\DirectXTK-main\Bin\Desktop_2019\x64\Debug;$(ProjectDir)ThirdParty\FBX\FBX SDK\2020.3.1\lib\vs2019\x64\debug;$(ProjectDir)ThirdParty\Effekseer\lib</AdditionalLibraryDirectories>
       <AdditionalDependencies>d3d11.lib;dxgi.lib;DirectXTK.lib;zlib-md.lib;libxml2-md.lib;libfbxsdk-md.lib;Advapi32.lib;Xinput.lib</AdditionalDependencies>
     </Link>
     <FxCompile>
@@ -173,7 +173,7 @@
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <PreprocessorDefinitions>USE_IMGUI;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <SDLCheck>true</SDLCheck>
-      <AdditionalIncludeDirectories>$(ProjectDir)ThirdParty\DirectXTK-main\Inc;$(ProjectDir)ThirdParty\FBX\FBX SDK\2020.3.1\include;$(ProjectDir)Source\;$(ProjectDir)ThirdParty\cereal-master\include;$(ProjectDir)ThirdParty\;$(ProjectDir)Common\</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)ThirdParty\DirectXTK-main\Inc;$(ProjectDir)ThirdParty\FBX\FBX SDK\2020.3.1\include;$(ProjectDir)Source\;$(ProjectDir)ThirdParty\cereal-master\include;$(ProjectDir)ThirdParty\;$(ProjectDir)Common\;$(ProjectDir)ThirdParty\Effekseer\include\Effekseer;$(ProjectDir)ThirdParty\Effekseer\include\EffekseerRendererCommon;$(ProjectDir)ThirdParty\Effekseer\include\EffekseerRendererDX11</AdditionalIncludeDirectories>
       <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
       <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
@@ -182,7 +182,7 @@
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>$(ProjectDir)ThirdParty\DirectXTK-main\Bin\Desktop_2019\x64\Release;$(ProjectDir)ThirdParty\FBX\FBX SDK\2020.3.1\lib\vs2019\x64\release</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(ProjectDir)ThirdParty\DirectXTK-main\Bin\Desktop_2019\x64\Release;$(ProjectDir)ThirdParty\FBX\FBX SDK\2020.3.1\lib\vs2019\x64\release;$(ProjectDir)ThirdParty\Effekseer\lib</AdditionalLibraryDirectories>
       <AdditionalDependencies>d3d11.lib;dxgi.lib;DirectXTK.lib;zlib-md.lib;libxml2-md.lib;libfbxsdk-md.lib;Advapi32.lib;Xinput.lib</AdditionalDependencies>
     </Link>
     <FxCompile>
@@ -228,6 +228,7 @@
     <ClCompile Include="Source\Character\Weapon\projectile_straight.cpp" />
     <ClCompile Include="Source\Collision\collision_cache.cpp" />
     <ClCompile Include="Source\Collision\collision_manager.cpp" />
+    <ClCompile Include="Source\Effects\effect_manager.cpp" />
     <ClCompile Include="Source\Graphics\debug_renderer.cpp" />
     <ClCompile Include="Source\Graphics\fullscreen_quad.cpp" />
     <ClCompile Include="Source\Graphics\geometric_primitive.cpp" />
@@ -298,6 +299,9 @@
     <ClInclude Include="Source\Character\Weapon\projectile_straight.h" />
     <ClInclude Include="Source\Collision\collision_cache.h" />
     <ClInclude Include="Source\Collision\collision_manager.h" />
+    <ClInclude Include="Source\Effects\effect_data.h" />
+    <ClInclude Include="Source\Effects\effect_manager.h" />
+    <ClInclude Include="Source\Effects\effect_type.h" />
     <ClInclude Include="Source\Graphics\debug_renderer.h" />
     <ClInclude Include="Source\Graphics\fullscreen_quad.h" />
     <ClInclude Include="Source\Graphics\geometric_primitive.h" />
