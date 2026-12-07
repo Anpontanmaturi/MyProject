@@ -6,7 +6,7 @@
 // Include
 //----------------------------------------------------------------------------------
 #include "EffekseerRendererDX11.Base.h"
-#include <../EffekseerRendererCommon/EffekseerRenderer.Renderer.h>
+#include <EffekseerRendererCommon/EffekseerRenderer.Renderer.h>
 
 //----------------------------------------------------------------------------------
 //

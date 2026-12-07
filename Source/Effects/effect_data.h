@@ -1,6 +1,6 @@
 #pragma once
 
-#include <../Effekseer.h>
+#include <Effekseer.h>
 
 struct EffectData
 {

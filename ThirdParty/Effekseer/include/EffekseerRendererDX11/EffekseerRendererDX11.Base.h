@@ -4,7 +4,7 @@
 
 #include "EffekseerRendererDX11.Base.Pre.h"
 
-#include <../Effekseer.h>
+#include <Effekseer.h>
 
 #include <assert.h>
 #include <float.h>

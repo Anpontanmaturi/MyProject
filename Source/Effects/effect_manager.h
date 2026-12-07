@@ -4,26 +4,25 @@
 #include <unordered_map>
 #include <DirectXMath.h>
 
-#ifndef _DEBUG
-#pragma comment(lib, "Effekseer.lib")
-#pragma comment(lib, "EffekseerRendererDX11.lib")
-#else
-#pragma comment(lib, "Effekseerd.lib")
-#pragma comment(lib, "EffekseerRendererDX11d.lib")
-#endif
-#include <../Effekseer.h>
-#include <../EffekseerRendererDX11.h>
+#include <Effekseer.h>
+#include <EffekseerRendererDX11.h>
 
 #include "effect_type.h"
 
 class EffectManager
 {
-private:
-	EffectManager() = default;
-	~EffectManager() = default;
+public:
+	EffectManager(ID3D11Device* device, ID3D11DeviceContext* context);
+	~EffectManager();
 
 	EffectManager(const EffectManager&) = delete;
 	EffectManager& operator=(const EffectManager&) = delete;
+
+	static EffectManager& Instance(ID3D11Device* device, ID3D11DeviceContext* context)
+	{
+		static EffectManager instance(device, context);
+		return instance;
+	};
 
 private:
 	// マネージャー
@@ -39,17 +38,12 @@ private:
 	std::unordered_map<EffectType, Effekseer::EffectRef> effects;
 
 public:
-	static EffectManager& Instance()
-	{
-		static EffectManager instance;
-		return instance;
-	}
 
-	// 初期化
-	bool Initialize(ID3D11Device* device, ID3D11DeviceContext* context);
+	// 全エフェクト読み込み関数
+	bool LoadAllEffect();
 
 	// えっふぇくとの読み込み
-	bool Load(EffectType type, const char* path);
+	bool Load(EffectType type, const std::u16string& path);
 
 	// エフェクト再生
 	int Play(EffectType type, const DirectX::XMFLOAT3& position);
@@ -63,6 +57,7 @@ public:
 	// 描画
 	void Render();
 
-	// 解放
-	void Finalize();
+private:
+	// Matrix44に変換関数
+	Effekseer::Matrix44 ConvertMatrix(const DirectX::XMFLOAT4X4& matrix);
 };

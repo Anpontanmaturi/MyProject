@@ -42,7 +42,7 @@ private:
 
 	void CollisionProjectilesVsPlayer(); // 自身の弾とプレイヤー
 	
-	int		max_hp = 10;
+	int	max_hp = 10;
 
 	bool use_behavior_tree = false;
 

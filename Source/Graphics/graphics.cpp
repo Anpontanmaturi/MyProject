@@ -301,6 +301,8 @@ Graphics::Graphics(HWND hWnd)
 
 	debug_renderer = std::make_unique<DebugRenderer>(device.Get());
 
+	effect_manager = std::make_unique<EffectManager>(device.Get(), immediate_context.Get());
+
 	Camera& camera = Camera::Instance();
 	camera.SetLookat(
 		{ 10, 10, -10 },
@@ -395,6 +397,8 @@ void Graphics::Update(float elapsed_time)
 	sandbag->DebugRenderGui();
 	debug_camera.DebugGui();
 #endif
+
+	effect_manager->Update(elapsed_time);
 }
 
 void Graphics::Render(float elapsed_time)
@@ -437,6 +441,8 @@ void Graphics::Render(float elapsed_time)
 	sandbag->Render(immediate_context.Get());
 
 	debug_renderer->Render(immediate_context.Get(), camera.GetView(), camera.GetProjection());
+
+	effect_manager->Render();
 
 #ifdef USE_IMGUI
 	ImGui::Render();
