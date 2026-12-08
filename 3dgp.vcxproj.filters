@@ -67,6 +67,9 @@
     <Filter Include="Source\Ai\BehaviorTree\Set">
       <UniqueIdentifier>{46f0b435-c11d-4c30-b4b8-4491b038c483}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source\Effects">
+      <UniqueIdentifier>{e875d839-2116-4721-bf8d-7beb83ce215e}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Source\main.cpp">
@@ -248,6 +251,12 @@
     </ClCompile>
     <ClCompile Include="Source\Ai\BehaviorTree\Set\set_bool_node.cpp">
       <Filter>Source\Ai\BehaviorTree\Set</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Effects\effect.cpp">
+      <Filter>Source\Effects</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Effects\effect_manager.cpp">
+      <Filter>Source\Effects</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -463,6 +472,12 @@
     </ClInclude>
     <ClInclude Include="Source\Ai\BehaviorTree\Set\set_node.h">
       <Filter>Source\Ai\BehaviorTree\Set</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Effects\effect.h">
+      <Filter>Source\Effects</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Effects\effect_manager.h">
+      <Filter>Source\Effects</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

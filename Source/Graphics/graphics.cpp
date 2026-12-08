@@ -292,14 +292,16 @@ Graphics::Graphics(HWND hWnd)
 	_ASSERT_EXPR(SUCCEEDED(hr), hr_trace(hr));
 	
 	stage = std::make_unique<Stage>(device.Get());
+
+	debug_renderer = std::make_unique<DebugRenderer>(device.Get());
+	effect_manager = std::make_unique<EffectManager>(device.Get(), immediate_context.Get());
+
 	player = std::make_unique<Player>(device.Get());
 	player->SetScale({ 0.01f, 0.01f, 0.01f });
 	sandbag = std::make_unique<Sandbag>(device.Get());
 	sandbag->SetScale({ 0.01f, 0.01f, 0.01f });
 	sandbag->SetHeight(sandbag->GetHeight() * 2);
 	player->SetTargetEnemy(sandbag.get());
-
-	debug_renderer = std::make_unique<DebugRenderer>(device.Get());
 
 	Camera& camera = Camera::Instance();
 	camera.SetLookat(
@@ -319,6 +321,7 @@ Graphics::~Graphics()
 
 void Graphics::Update(float elapsed_time)
 {
+	// キャラクタ更新
 	stage->UpdateTransform();
 	player->SetEnable(!debug_camera.IsEnable());
 	player->Update(elapsed_time);
@@ -327,6 +330,7 @@ void Graphics::Update(float elapsed_time)
 	sandbag->SetPlayer(player.get());
 	sandbag->Update(elapsed_time);
 
+	// カメラ更新
 	if (debug_camera.IsEnable())
 	{
 		debug_camera.Update(elapsed_time);
@@ -395,6 +399,9 @@ void Graphics::Update(float elapsed_time)
 	sandbag->DebugRenderGui();
 	debug_camera.DebugGui();
 #endif
+
+	// エフェクト更新
+	effect_manager->Update(elapsed_time);
 }
 
 void Graphics::Render(float elapsed_time)
@@ -437,6 +444,8 @@ void Graphics::Render(float elapsed_time)
 	sandbag->Render(immediate_context.Get());
 
 	debug_renderer->Render(immediate_context.Get(), camera.GetView(), camera.GetProjection());
+
+	effect_manager->Render(camera.GetView(), camera.GetProjection());
 
 #ifdef USE_IMGUI
 	ImGui::Render();

@@ -23,6 +23,9 @@ Player::Player(ID3D11Device* device)
 
 	SetHitPoint(max_hp);
 
+	// 仮置きでエフェクト読み込み
+	charge_effect = std::make_unique<Effect>("Data/Effect/Charge.efc");
+
 	// ステート生成
 	states[static_cast<size_t>(StateId::Idle)] = std::make_unique<IdleState>(this);
 	states[static_cast<size_t>(StateId::Move)] = std::make_unique<MoveState>(this);
@@ -196,6 +199,12 @@ void Player::UpdateCharge(float elapsed_time)
 	if (game_pad.GetButton() & GamePad::BTN_X)
 	{
 		charge_timer += elapsed_time;
+
+		// エフェクト
+		{
+			position.y += height * 0.5f;
+			charge_effect->Play(position);
+		}
 
 		if (charge_timer > full_charge_time)
 		{

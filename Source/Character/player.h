@@ -5,6 +5,7 @@
 #include "animator.h"
 #include "Camera/camera_controller.h"
 #include <memory>
+#include "Effects/effect.h"
 
 class Sandbag;
 
@@ -97,6 +98,8 @@ private:
 		EnumCount
 	};
 	void SetState(StateId state_id);
+
+	std::unique_ptr<Effect> charge_effect;
 
 public:
 	class State

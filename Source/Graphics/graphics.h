@@ -26,6 +26,8 @@ extern ImWchar glyphRangesJapanese[];
 #include "Camera/debug_camera.h"
 #include "debug_renderer.h"
 
+#include "Effects/effect_manager.h"
+
 // グラフィックス
 class Graphics
 {
@@ -110,5 +112,5 @@ private:
 	DirectX::XMFLOAT3 player_scale = {};
 
 	std::unique_ptr<DebugRenderer>	debug_renderer;
-
+	std::unique_ptr<EffectManager>	effect_manager;
 };

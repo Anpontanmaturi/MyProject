@@ -102,7 +102,7 @@
       </IgnoreSpecificDefaultLibraries>
       <IgnoreAllDefaultLibraries>
       </IgnoreAllDefaultLibraries>
-      <AdditionalLibraryDirectories>$(VC_LibraryPath_x86);$(ProjectDir)ThirdParty\Effekseer170e\lib\vs2022\MT\$(PlatformTarget)\$(Configuration);$(ProjectDir)ThirdParty\DirectXTK-main\Bin\Desktop_2019\$(PlatformTarget)\$(Configuration);$(ProjectDir)ThirdParty\FBX\FBX SDK\2020.3.1\lib\vs2019\$(PlatformTarget)\$(Configuration)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(VC_LibraryPath_x86);$(ProjectDir)ThirdParty\Effekseer170e\lib\vs2022\MD\$(PlatformTarget)\$(Configuration);$(ProjectDir)ThirdParty\DirectXTK-main\Bin\Desktop_2019\$(PlatformTarget)\$(Configuration);$(ProjectDir)ThirdParty\FBX\FBX SDK\2020.3.1\lib\vs2019\$(PlatformTarget)\$(Configuration)</AdditionalLibraryDirectories>
     </Link>
     <FxCompile>
       <ShaderModel>5.0</ShaderModel>
@@ -124,7 +124,7 @@
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>$(ProjectDir)ThirdParty\Effekseer170e\lib\vs2022\MT\$(PlatformTarget)\$(Configuration);$(ProjectDir)ThirdParty\DirectXTK-main\Bin\Desktop_2019\$(PlatformTarget)\$(Configuration);$(ProjectDir)ThirdParty\FBX\FBX SDK\2020.3.1\lib\vs2019\$(PlatformTarget)\$(Configuration)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(ProjectDir)ThirdParty\Effekseer170e\lib\vs2022\MD\$(PlatformTarget)\$(Configuration);$(ProjectDir)ThirdParty\DirectXTK-main\Bin\Desktop_2019\$(PlatformTarget)\$(Configuration);$(ProjectDir)ThirdParty\FBX\FBX SDK\2020.3.1\lib\vs2019\$(PlatformTarget)\$(Configuration)</AdditionalLibraryDirectories>
       <AdditionalDependencies>d3d11.lib;dxgi.lib;DirectXTK.lib;zlib-md.lib;libxml2-md.lib;libfbxsdk-md.lib;Advapi32.lib;Xinput.lib;Effekseer.lib;EffekseerRendererDX11.lib</AdditionalDependencies>
     </Link>
     <FxCompile>
@@ -152,7 +152,7 @@
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>$(ProjectDir)ThirdParty\Effekseer170e\lib\vs2022\MT\$(PlatformTarget)\$(Configuration);$(ProjectDir)ThirdParty\DirectXTK-main\Bin\Desktop_2019\$(PlatformTarget)\$(Configuration);$(ProjectDir)ThirdParty\FBX\FBX SDK\2020.3.1\lib\vs2019\$(PlatformTarget)\$(Configuration)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(ProjectDir)ThirdParty\Effekseer170e\lib\vs2022\MD\$(PlatformTarget)\$(Configuration);$(ProjectDir)ThirdParty\DirectXTK-main\Bin\Desktop_2019\$(PlatformTarget)\$(Configuration);$(ProjectDir)ThirdParty\FBX\FBX SDK\2020.3.1\lib\vs2019\$(PlatformTarget)\$(Configuration)</AdditionalLibraryDirectories>
       <AdditionalDependencies>d3d11.lib;dxgi.lib;DirectXTK.lib;zlib-md.lib;libxml2-md.lib;libfbxsdk-md.lib;Advapi32.lib;Xinput.lib;Effekseer.lib;EffekseerRendererDX11.lib</AdditionalDependencies>
     </Link>
     <FxCompile>
@@ -179,7 +179,7 @@
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>$(ProjectDir)ThirdParty\Effekseer170e\lib\vs2022\MT\$(PlatformTarget)\$(Configuration);$(ProjectDir)ThirdParty\DirectXTK-main\Bin\Desktop_2019\$(PlatformTarget)\$(Configuration);$(ProjectDir)ThirdParty\FBX\FBX SDK\2020.3.1\lib\vs2019\$(PlatformTarget)\$(Configuration)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(ProjectDir)ThirdParty\Effekseer170e\lib\vs2022\MD\$(PlatformTarget)\$(Configuration);$(ProjectDir)ThirdParty\DirectXTK-main\Bin\Desktop_2019\$(PlatformTarget)\$(Configuration);$(ProjectDir)ThirdParty\FBX\FBX SDK\2020.3.1\lib\vs2019\$(PlatformTarget)\$(Configuration)</AdditionalLibraryDirectories>
       <AdditionalDependencies>d3d11.lib;dxgi.lib;DirectXTK.lib;zlib-md.lib;libxml2-md.lib;libfbxsdk-md.lib;Advapi32.lib;Xinput.lib;Effekseer.lib;EffekseerRendererDX11.lib</AdditionalDependencies>
     </Link>
     <FxCompile>
