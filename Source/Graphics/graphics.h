@@ -72,7 +72,8 @@ public:
 
 	// デバッグレンダラ取得
 	DebugRenderer* GetDebugRenderer() const { return debug_renderer.get(); }
-	
+	// EffectManager取得
+	EffectManager* GetEffectManager() const { return effect_manager.get(); }
 
 	// シェーダー定数構造体
 	struct scene_constants

@@ -9,11 +9,15 @@ Effect::Effect(const char* filename)
 	char16_t utf16Filename[256];
 	Effekseer::ConvertUtf8ToUtf16(utf16Filename, 256, filename);
 
+	EffectManager* manager = Graphics::Instance().GetEffectManager();
+
 	// マネージャー取得
-	efk_manager = effect_manager->GetEffekseerManager();
+	efk_manager = manager->GetEffekseerManager();
 
 	// エフェクト読み込み
 	efk_effect = Effekseer::Effect::Create(efk_manager, (EFK_CHAR*)utf16Filename);
+
+	_ASSERT(efk_effect != nullptr);
 }
 
 // 再生
@@ -40,4 +44,12 @@ void Effect::SetPosition(Effekseer::Handle handle, const DirectX::XMFLOAT3& posi
 void Effect::SetScale(Effekseer::Handle handle, const DirectX::XMFLOAT3& scale)
 {
 	efk_manager->SetScale(handle, scale.x, scale.y, scale.z);
+}
+
+// 回転設定
+void Effect::SetMatrix(Effekseer::Handle handle, const DirectX::XMFLOAT4X4& transform)
+{
+	Effekseer::Matrix43 matrix;
+
+	efk_manager->SetMatrix(handle, transform)
 }

@@ -2,6 +2,7 @@
 
 #include "Graphics/skinned_mesh.h"
 #include "Character/projectile.h"
+#include "Effects/effect.h"
 
 // íºê¸íeä€
 class ProjectileStraight : public Projectile
@@ -19,4 +20,6 @@ public:
 
 private:
 	std::unique_ptr<SkinnedMesh> model = nullptr;
+	std::unique_ptr<Effect> shot_effect{};
+	Effekseer::Handle handle{};
 };

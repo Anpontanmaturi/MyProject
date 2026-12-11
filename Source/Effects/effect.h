@@ -25,8 +25,10 @@ public:
 	// ƒXƒP[ƒ‹İ’è
 	void SetScale(Effekseer::Handle handle, const DirectX::XMFLOAT3& scale);
 
+	// ‰ñ“]İ’è
+	void SetMatrix(Effekseer::Handle handle, const DirectX::XMFLOAT4X4& matrix);
+
 private:
 	Effekseer::EffectRef efk_effect;
 	Effekseer::ManagerRef	efk_manager;
-	std::unique_ptr<EffectManager>	effect_manager;
 };

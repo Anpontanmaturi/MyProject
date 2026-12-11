@@ -294,6 +294,7 @@ Graphics::Graphics(HWND hWnd)
 	stage = std::make_unique<Stage>(device.Get());
 
 	debug_renderer = std::make_unique<DebugRenderer>(device.Get());
+
 	effect_manager = std::make_unique<EffectManager>(device.Get(), immediate_context.Get());
 
 	player = std::make_unique<Player>(device.Get());

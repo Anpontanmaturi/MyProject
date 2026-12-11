@@ -75,6 +75,7 @@ private:
 
 	float charge_timer = 0.0f;
 	const float full_charge_time = 2.0f;
+	float charge_effect_scale = 0.3f;
 	float flash_speed = 7.5f;
 
 	bool enable = false;
@@ -100,6 +101,7 @@ private:
 	void SetState(StateId state_id);
 
 	std::unique_ptr<Effect> charge_effect;
+	Effekseer::Handle charge_handle;
 
 public:
 	class State

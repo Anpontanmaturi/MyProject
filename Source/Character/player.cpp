@@ -24,7 +24,7 @@ Player::Player(ID3D11Device* device)
 	SetHitPoint(max_hp);
 
 	// 仮置きでエフェクト読み込み
-	charge_effect = std::make_unique<Effect>("Data/Effect/Charge.efc");
+	charge_effect = std::make_unique<Effect>("Data/Effect/Charge/Charge.efk");
 
 	// ステート生成
 	states[static_cast<size_t>(StateId::Idle)] = std::make_unique<IdleState>(this);
@@ -74,6 +74,7 @@ void Player::DebugRenderGUI()
 			ImGui::SameLine();
 			ImGui::ProgressBar(charge_timer / full_charge_time, ImVec2(-1, 0));
 			ImGui::SliderFloat("charge_flash_spead", &flash_speed, 1.0f, 25.0f);
+			ImGui::SliderFloat("charge effect scale", &charge_effect_scale, 0.01f, 1.00f);
 			ImGui::Text("HP: %d", GetHitPoint());
 		}
 		if (ImGui::CollapsingHeader("any", nullptr, ImGuiTreeNodeFlags_DefaultOpen))
@@ -196,14 +197,25 @@ bool Player::InputJump()
 void Player::UpdateCharge(float elapsed_time)
 {
 	GamePad& game_pad = Input::Instance().GetGamePad();
+	if (game_pad.GetButtonDown() & GamePad::BTN_X)
+	{
+		// エフェクト
+		{
+			DirectX::XMFLOAT3 p = position;
+			p.y += height * 0.5f;
+			charge_handle = charge_effect->Play(p, charge_effect_scale);
+		}
+	}
+
 	if (game_pad.GetButton() & GamePad::BTN_X)
 	{
 		charge_timer += elapsed_time;
 
-		// エフェクト
+		if (charge_timer > 0.1f)
 		{
-			position.y += height * 0.5f;
-			charge_effect->Play(position);
+			DirectX::XMFLOAT3 p = position;
+			p.y += height * 0.5f;
+			charge_effect->SetPosition(charge_handle, p);
 		}
 
 		if (charge_timer > full_charge_time)
@@ -226,6 +238,7 @@ void Player::UpdateCharge(float elapsed_time)
 	{
 		if (!(game_pad.GetButtonUp() & GamePad::BTN_X))
 		{
+			charge_effect->Stop(charge_handle);
 			charge_timer = 0.0f;
 			color = DirectX::XMFLOAT4(1.0f, 1.0f, 1.0f, 1.0f);
 		}
