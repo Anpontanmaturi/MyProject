@@ -49,7 +49,16 @@ void Effect::SetScale(Effekseer::Handle handle, const DirectX::XMFLOAT3& scale)
 // ‰ñ“]Ý’è
 void Effect::SetMatrix(Effekseer::Handle handle, const DirectX::XMFLOAT4X4& transform)
 {
-	Effekseer::Matrix43 matrix;
+	Effekseer::Matrix43 matrix{};
 
-	efk_manager->SetMatrix(handle, transform)
+	// XMFLOAT4X4->Matrix43
+	for (int i = 0; i < 4; i++)
+	{
+		for (int j = 0; j < 3; j++)
+		{
+			matrix.Value[i][j] = transform.m[i][j];
+		}
+	}
+
+	efk_manager->SetMatrix(handle, matrix);
 }

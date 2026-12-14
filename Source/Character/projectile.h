@@ -47,4 +47,6 @@ protected:
 	float					radius = 0.2f;
 	Character*				owner = nullptr;
 	bool					destroy_requested = false;
+
+	DirectX::XMFLOAT3 right, up, front; // 
 };

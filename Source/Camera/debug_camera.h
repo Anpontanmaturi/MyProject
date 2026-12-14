@@ -33,6 +33,6 @@ private:
 	float pitch = 0;
 	float yaw = 0;
 
-	float move_speed = 7.0f;
+	float move_speed = 0.05f;
 	float rotate_speed = 0.005f;
 };

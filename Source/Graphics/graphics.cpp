@@ -324,7 +324,6 @@ void Graphics::Update(float elapsed_time)
 {
 	// キャラクタ更新
 	stage->UpdateTransform();
-	player->SetEnable(!debug_camera.IsEnable());
 	player->Update(elapsed_time);
 	player->SetCameraMode(camera_controller.GetCameraMode());
 

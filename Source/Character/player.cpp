@@ -25,6 +25,7 @@ Player::Player(ID3D11Device* device)
 
 	// 仮置きでエフェクト読み込み
 	charge_effect = std::make_unique<Effect>("Data/Effect/Charge/Charge.efk");
+	dash_effect = std::make_unique<Effect>("Data/Effect/Dash/Dash.efk");
 
 	// ステート生成
 	states[static_cast<size_t>(StateId::Idle)] = std::make_unique<IdleState>(this);
@@ -522,6 +523,8 @@ void Player::DamageState::OnUpdate(float elapsed_time)
 void Player::DashState::OnEnter()
 {
 	owner->animator->Play("Frying", false);
+	owner->dash_handle = owner->dash_effect->Play(owner->position, owner->dash_effect_scale);
+	owner->dash_effect->SetMatrix(owner->dash_handle, owner->transform);
 }
 
 void Player::DashState::OnUpdate(float elapsed_time)

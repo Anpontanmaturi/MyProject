@@ -32,7 +32,6 @@ void Projectile::UpdateTransform()
 	Up = DirectX::XMVector3Cross(Front, Right);
 
 	// ŒvZŒ‹‰Ê‚Ìæ‚èo‚µ
-	DirectX::XMFLOAT3 right, up, front;
 	DirectX::XMStoreFloat3(&right, Right);
 	DirectX::XMStoreFloat3(&up, Up);
 	DirectX::XMStoreFloat3(&front, Front);

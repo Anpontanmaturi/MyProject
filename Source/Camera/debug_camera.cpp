@@ -67,18 +67,33 @@ void DebugCamera::Move(float elapsed_time)
 	DirectX::XMVECTOR up = DirectX::XMVectorSet(0, 1, 0, 0);
 	DirectX::XMVECTOR pos = DirectX::XMLoadFloat3(&position);
 
-	if (GetAsyncKeyState('W') & 0x8000)// ëO
-		pos = DirectX::XMVectorAdd(pos, DirectX::XMVectorScale(forward, speed * elapsed_time));
-	if (GetAsyncKeyState('S') & 0x8000)// å„
-		pos = DirectX::XMVectorSubtract(pos, DirectX::XMVectorScale(forward, speed * elapsed_time));
-	if (GetAsyncKeyState('A') & 0x8000)// ç∂
-		pos = DirectX::XMVectorSubtract(pos, DirectX::XMVectorScale(right, speed * elapsed_time));
-	if (GetAsyncKeyState('D') & 0x8000)// âE
-		pos = DirectX::XMVectorAdd(pos, DirectX::XMVectorScale(right, speed * elapsed_time));
-	if (GetAsyncKeyState('Q') & 0x8000)// è„è∏
-		pos = DirectX::XMVectorAdd(pos, DirectX::XMVectorScale(up, speed * elapsed_time));
-	if (GetAsyncKeyState('E') & 0x8000)// â∫ç~
-		pos = DirectX::XMVectorSubtract(pos, DirectX::XMVectorScale(up, speed * elapsed_time));
+	//if (GetAsyncKeyState('W') & 0x8000)// ëO
+	//	pos = DirectX::XMVectorAdd(pos, DirectX::XMVectorScale(forward, speed * elapsed_time));
+	//if (GetAsyncKeyState('S') & 0x8000)// å„
+	//	pos = DirectX::XMVectorSubtract(pos, DirectX::XMVectorScale(forward, speed * elapsed_time));
+	//if (GetAsyncKeyState('A') & 0x8000)// ç∂
+	//	pos = DirectX::XMVectorSubtract(pos, DirectX::XMVectorScale(right, speed * elapsed_time));
+	//if (GetAsyncKeyState('D') & 0x8000)// âE
+	//	pos = DirectX::XMVectorAdd(pos, DirectX::XMVectorScale(right, speed * elapsed_time));
+	//if (GetAsyncKeyState('Q') & 0x8000)// è„è∏
+	//	pos = DirectX::XMVectorAdd(pos, DirectX::XMVectorScale(up, speed * elapsed_time));
+	//if (GetAsyncKeyState('E') & 0x8000)// â∫ç~
+	//	pos = DirectX::XMVectorSubtract(pos, DirectX::XMVectorScale(up, speed * elapsed_time));
+
+	int dx = mouse.GetPositionX() - mouse.GetOldPositionX();
+	int dy = mouse.GetPositionY() - mouse.GetOldPositionY();
+
+	if (mouse.GetButton() & Mouse::BTN_LEFT)
+	{
+		pos = DirectX::XMVectorAdd(pos, DirectX::XMVectorScale(right, dx * speed));
+		pos = DirectX::XMVectorAdd(pos, DirectX::XMVectorScale(forward, -dy * speed));
+	}
+
+	if (mouse.GetButton() & Mouse::BTN_MIDDLE)
+	{
+		pos = DirectX::XMVectorAdd(pos, DirectX::XMVectorScale(right, dx * speed));
+		pos = DirectX::XMVectorAdd(pos, DirectX::XMVectorScale(up, -dy * speed));
+	}
 
 	DirectX::XMStoreFloat3(&position, pos);
 
