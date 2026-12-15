@@ -175,7 +175,7 @@ bool Character::TakeDamege(int damage, float invincible_time)
 	// –³“GŽžŠÔÝ’è
 	this->invincible_timer = invincible_time;
 
-	OnDamaged();
+	OnDamaged(damage);
 
 	return true;
 }

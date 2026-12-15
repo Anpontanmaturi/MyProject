@@ -117,7 +117,7 @@ void Sandbag::DebugRenderGui()
 	}
 }
 
-void Sandbag::OnDamaged()
+void Sandbag::OnDamaged(int damage)
 {
 	if (is_invincible_state) return;
 
@@ -368,6 +368,7 @@ void Sandbag::ChargeAttackState::OnUpdate(float elapsed_time)
 
 		if (timer >= 1.0f || distsq <= 0.1f)
 		{
+			owner->player->TakeDamege(5, 0.5f);
 			phase = Phase::Recovery;
 			timer = 0.0f;
 			break;
@@ -435,6 +436,27 @@ void Sandbag::ShotAttackState::OnUpdate(float elapsed_time)
 	else
 	{
 		owner->SetState(StateId::Idle);
+	}
+}
+
+void Sandbag::GroundAttackState::OnEnter()
+{
+	timer = 0.0f;
+	phase = Phase::Ready;
+}
+
+void Sandbag::GroundAttackState::OnUpdate(float elapsed_time)
+{
+	timer += elapsed_time;
+
+	switch (phase)
+	{
+	case Phase::Ready:
+		break;
+	case Phase::Active:
+		break;
+	case Phase::Recovery:
+		break;
 	}
 }
 

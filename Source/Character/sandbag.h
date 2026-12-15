@@ -35,7 +35,7 @@ public:
 	void SetPlayer(Player* player) { this->player = player; }
 
 protected:
-	void OnDamaged() override;
+	void OnDamaged(int damage) override;
 
 private:
 	void UpdateStateMachine(float elapsed_time);
@@ -155,6 +155,30 @@ public:
 		float shot_timer {};
 		float shot_interval = 0.1f;
 		DirectX::XMFLOAT3 target{};
+	};
+
+	class GroundAttackState : public State
+	{
+	public:
+		GroundAttackState(Sandbag* owner) :State(owner) {}
+		void OnEnter() override;
+		void OnUpdate(float elapsed_time) override;
+
+	private:
+		enum class Phase
+		{
+			Ready,
+			Active,
+			Recovery
+		};
+
+		Phase phase = Phase::Ready;
+
+		float timer{};
+		float advance_time = 2.0f;
+		float attack_radius = 10.0f;
+		float attack_timer = 0.3f;
+		int damage = 3;
 	};
 
 	class EscapeState : public State

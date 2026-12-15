@@ -91,7 +91,7 @@ void Player::DebugRenderGUI()
 	ImGui::End();
 }
 
-void Player::OnDamaged()
+void Player::OnDamaged(int damage)
 {
 	if (is_invincible_state) return;
 
@@ -471,6 +471,10 @@ void Player::JumpState::OnUpdate(float elapsed_time)
 	if (owner->InputDash())
 	{
 		owner->SetState(StateId::Dash);
+	}
+	if (owner->InputAttack())
+	{
+		owner->SetState(StateId::Attack);
 	}
 
 	if (!owner->IsGround() && owner->IsWallTouch())

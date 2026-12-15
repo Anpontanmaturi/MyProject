@@ -84,7 +84,7 @@ protected:
 	void Jump(float speed);
 
 	// ダメージを受けた時に呼ばれる
-	virtual void OnDamaged() {}
+	virtual void OnDamaged(int damage) {}
 
 	// 速力更新
 	void UpdateVelocity(float elapsed_time);

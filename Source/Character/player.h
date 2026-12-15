@@ -42,7 +42,7 @@ protected:
 	void OnLanding() override;
 
 	// ƒ_ƒ[ƒWˆ—
-	void OnDamaged() override;
+	void OnDamaged(int damage) override;
 
 private:
 	void UpdateStateMachine(float elapsed_time);
