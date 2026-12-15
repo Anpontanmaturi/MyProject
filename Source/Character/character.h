@@ -3,6 +3,7 @@
 #include<DirectXMath.h>
 #include<d3d11.h>
 #include "Ai/BehaviorTree/Blackboard/blackboard.h"
+#include "System/matrix_converter.h"
 #include "Graphics/skinned_mesh.h"
 #include "animator.h"
 
@@ -52,7 +53,6 @@ public:
 	bool IsWallTouch() const { return is_wall_touch; }
 	void SetInvincible(bool is) { this->is_invincible_state = is; }
 	bool IsInvincible() const { return is_invincible_state; }
-
 
 	// AIópä÷êî
 	void MoveTo(const DirectX::XMFLOAT3& target,

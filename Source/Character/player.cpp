@@ -67,15 +67,19 @@ void Player::DebugRenderGUI()
 	{
 		if (ImGui::CollapsingHeader("player", nullptr, ImGuiTreeNodeFlags_DefaultOpen))
 		{
-			ImGui::InputFloat3("player_position", &position.x);
-			ImGui::InputFloat3("player_scale", &scale.x);
+			ImGui::InputFloat3("player position", &position.x);
+			ImGui::InputFloat3("player scale", &scale.x);
 			ImGui::Text("move other front: %s", MoveOtherBack() ? "true" : "false");
 			ImGui::Separator();
 			ImGui::Text("charge shot");
 			ImGui::SameLine();
 			ImGui::ProgressBar(charge_timer / full_charge_time, ImVec2(-1, 0));
-			ImGui::SliderFloat("charge_flash_spead", &flash_speed, 1.0f, 25.0f);
+			ImGui::SliderFloat("charge flash spead", &flash_speed, 1.0f, 25.0f);
 			ImGui::SliderFloat("charge effect scale", &charge_effect_scale, 0.01f, 1.00f);
+			ImGui::Separator;
+			ImGui::SliderFloat("dash effect scale", &dash_effect_scale, 0.01f, 10.0f);
+			if (ImGui::Button("Play")) { dash_effect->Play(position, dash_effect_scale); }
+			ImGui::Separator;
 			ImGui::Text("HP: %d", GetHitPoint());
 		}
 		if (ImGui::CollapsingHeader("any", nullptr, ImGuiTreeNodeFlags_DefaultOpen))
@@ -524,12 +528,13 @@ void Player::DashState::OnEnter()
 {
 	owner->animator->Play("Frying", false);
 	owner->dash_handle = owner->dash_effect->Play(owner->position, owner->dash_effect_scale);
-	owner->dash_effect->SetMatrix(owner->dash_handle, owner->transform);
 }
 
 void Player::DashState::OnUpdate(float elapsed_time)
 {
 	owner->velocity.y = 0.0f;
+
+	owner->dash_effect->SetMatrix(owner->dash_handle, MatrixConverter::NormalizeScale(owner->transform));
 
 	if (owner->InputJump())
 	{

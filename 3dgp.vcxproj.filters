@@ -258,6 +258,9 @@
     <ClCompile Include="Source\Effects\effect_manager.cpp">
       <Filter>Source\Effects</Filter>
     </ClCompile>
+    <ClCompile Include="Source\System\matrix_converter.cpp">
+      <Filter>Source\System</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\Graphics\fullscreen_quad.h">
@@ -478,6 +481,9 @@
     </ClInclude>
     <ClInclude Include="Source\Effects\effect_manager.h">
       <Filter>Source\Effects</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\System\matrix_converter.h">
+      <Filter>Source\System</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

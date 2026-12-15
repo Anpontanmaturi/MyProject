@@ -36,15 +36,7 @@ void ProjectileStraight::Update(float elapsed_time)
 	{
 		shot_effect->SetPosition(handle, position);
 
-		DirectX::XMFLOAT4X4 effect_transform =
-		{
-			right.x,right.y,right.z,0.0f,
-			up.x,up.y,up.z,0.0f,
-			front.x,front.y,front.z,0.0f,
-			position.x,	position.y,	position.z,1.0f,
-		};
-
-		shot_effect->SetMatrix(handle, effect_transform);
+		shot_effect->SetMatrix(handle, MatrixConverter::NormalizeScale(transform));
 	}
 
 	// s—ñ‚ÌXV

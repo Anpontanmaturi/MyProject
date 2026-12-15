@@ -40,6 +40,6 @@ private:
 	float					min_angle_x = DirectX::XMConvertToRadians(10);
 	float					interpolation_speed = 3.0f; // ï‚ä‘ë¨ìx
 
-	DirectX::XMFLOAT3		player_rotation;
+	DirectX::XMFLOAT3		player_rotation{};
 	bool					player_move;
 };
