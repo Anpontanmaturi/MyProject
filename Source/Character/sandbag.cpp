@@ -56,6 +56,7 @@ Sandbag::Sandbag(ID3D11Device* device)
 	// 攻撃系
 	states[static_cast<size_t>(StateId::ChargeAttack)] = std::make_unique<ChargeAttackState>(this);
 	states[static_cast<size_t>(StateId::ShotAttack)] = std::make_unique<ShotAttackState>(this);
+	states[static_cast<size_t>(StateId::GroundAttack)] = std::make_unique<GroundAttackState>(this);
 
 	SetState(StateId::Idle);
 }
@@ -109,6 +110,7 @@ void Sandbag::DebugRenderGui()
 		ImGui::Separator();
 		if (ImGui::Button("Charge Attack")) { SetState(Sandbag::StateId::ChargeAttack); }
 		if (ImGui::Button("Shot Attack")) { SetState(Sandbag::StateId::ShotAttack); }
+		if (ImGui::Button("Ground Attack")) { SetState(Sandbag::StateId::GroundAttack); }
 		if (ImGui::Button("Escape")) { SetState(Sandbag::StateId::Escape); }
 	}
 	ImGui::End();
@@ -121,7 +123,7 @@ void Sandbag::OnDamaged(int damage)
 {
 	if (is_invincible_state) return;
 
-	--hp;
+	hp -= damage;
 
 	if (hp <= 0)
 	{
@@ -259,7 +261,7 @@ void Sandbag::EscapeState::OnUpdate(float elapsed_time)
 		// 中心->敵
 		float dx = pos.x - center.x;
 		float dz = pos.z - center.z;
-		float len = sqrtf(dx * dx + dz * dz);
+		float len = sqrtf(DistSq::XZ(dx, dz));
 
 		if (len < EPSILON)
 		{
@@ -276,7 +278,7 @@ void Sandbag::EscapeState::OnUpdate(float elapsed_time)
 		// 中心→プレイヤー
 		dx = player_pos.x - center.x;
 		dz = player_pos.z - center.z;
-		len = sqrtf(dx * dx + dz * dz);
+		len = sqrtf(DistSq::XZ(dx, dz));
 
 		// 離れる
 		dx /= len;
@@ -292,10 +294,7 @@ void Sandbag::EscapeState::OnUpdate(float elapsed_time)
 
 		owner->MoveTo(target_pos, owner->move_speed * base_dist, owner->turn_speed, elapsed_time);
 
-		// 仮置き
-		float dx = target_pos.x - pos.x;
-		float dz = target_pos.z - pos.z;
-		float distsq = dx * dx + dz * dz;
+		float distsq = DistSq::XZ(target_pos, pos);
 
 		if (distsq <= 1.0f)
 		{
@@ -350,7 +349,7 @@ void Sandbag::ChargeAttackState::OnUpdate(float elapsed_time)
 			timer = 0.0f;
 			float dx = player_pos.x - pos.x;
 			float dz = player_pos.z - pos.z;
-			float len = sqrtf(dx * dx + dz * dz);
+			float len = sqrtf(DistSq::XZ(dx, dz));
 			if (len > EPSILON) { dash_direction = { dx / len, 0.0f, dz / len }; }
 			dash_start_position = pos;
 		}
@@ -361,10 +360,7 @@ void Sandbag::ChargeAttackState::OnUpdate(float elapsed_time)
 		DirectX::XMFLOAT3 player_pos = owner->player->GetPosition();
 
 		// 仮置き
-		// ここのあたり判定は後ほど細かいのに変える
-		float dx = player_pos.x - pos.x;
-		float dz = player_pos.z - pos.z;
-		float distsq = dx * dx + dz * dz;
+		float distsq = DistSq::XZ(player_pos, pos);
 
 		if (timer >= 1.0f || distsq <= 0.1f)
 		{
@@ -442,6 +438,7 @@ void Sandbag::ShotAttackState::OnUpdate(float elapsed_time)
 void Sandbag::GroundAttackState::OnEnter()
 {
 	timer = 0.0f;
+	attack_pos = owner->position;
 	phase = Phase::Ready;
 }
 
@@ -449,14 +446,37 @@ void Sandbag::GroundAttackState::OnUpdate(float elapsed_time)
 {
 	timer += elapsed_time;
 
+	DebugRenderer* debugRenderer = Graphics::Instance().GetDebugRenderer();
+	debugRenderer->DrawCylinder(attack_pos, attack_radius, 5.0f, DirectX::XMFLOAT4(1, 0, 0, 1));
+
 	switch (phase)
 	{
-	case Phase::Ready:
+	case Phase::Ready: {
+		if (timer > advance_time)
+		{
+			phase = Phase::Active;
+			timer = 0.0f;
+		}
 		break;
-	case Phase::Active:
+	}
+	case Phase::Active: {
+		target_pos = owner->player->GetPosition();
+
+		float distsq = DistSq::XZ(target_pos, attack_pos);
+
+		if (distsq <= attack_radius && owner->player->IsGround())
+		{
+			owner->player->TakeDamege(damage, 0.3f);
+		}
+
+		phase = Phase::Recovery;
+
 		break;
-	case Phase::Recovery:
+	}
+	case Phase::Recovery: {
+		owner->SetState(StateId::Idle);
 		break;
+	}
 	}
 }
 

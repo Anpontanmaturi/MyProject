@@ -1,4 +1,4 @@
-#include "matrix_converter.h"
+#include "math_assist.h"
 
 DirectX::XMFLOAT4X4 MatrixConverter::NormalizeScale(const DirectX::XMFLOAT4X4& transform)
 {
@@ -35,4 +35,16 @@ DirectX::XMFLOAT3 MatrixConverter::GetFront(const DirectX::XMFLOAT4X4& transform
 {
 	DirectX::XMFLOAT3 front = { transform._31, transform._32, transform._33 };
 	return front;
+}
+
+float DistSq::XZ(const float dx, const float dz)
+{
+	return dx * dx + dz * dz;
+}
+
+float DistSq::XZ(const DirectX::XMFLOAT3& from, const DirectX::XMFLOAT3& to)
+{
+	float dx = from.x - to.x;
+	float dz = from.z - to.z;
+	return XZ(dx, dz);
 }

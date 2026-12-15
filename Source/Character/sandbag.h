@@ -65,6 +65,7 @@ private:
 		Revive,
 		ChargeAttack,
 		ShotAttack,
+		GroundAttack,
 		Escape,
 
 		EnumCount
@@ -176,9 +177,12 @@ public:
 
 		float timer{};
 		float advance_time = 2.0f;
+		DirectX::XMFLOAT3 attack_pos = {};
 		float attack_radius = 10.0f;
 		float attack_timer = 0.3f;
 		int damage = 3;
+
+		DirectX::XMFLOAT3 target_pos{};
 	};
 
 	class EscapeState : public State

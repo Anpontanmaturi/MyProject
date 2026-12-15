@@ -76,10 +76,10 @@ void Player::DebugRenderGUI()
 			ImGui::ProgressBar(charge_timer / full_charge_time, ImVec2(-1, 0));
 			ImGui::SliderFloat("charge flash spead", &flash_speed, 1.0f, 25.0f);
 			ImGui::SliderFloat("charge effect scale", &charge_effect_scale, 0.01f, 1.00f);
-			ImGui::Separator;
+			ImGui::Separator();
 			ImGui::SliderFloat("dash effect scale", &dash_effect_scale, 0.01f, 10.0f);
 			if (ImGui::Button("Play")) { dash_effect->Play(position, dash_effect_scale); }
-			ImGui::Separator;
+			ImGui::Separator();
 			ImGui::Text("HP: %d", GetHitPoint());
 		}
 		if (ImGui::CollapsingHeader("any", nullptr, ImGuiTreeNodeFlags_DefaultOpen))
@@ -95,7 +95,9 @@ void Player::OnDamaged(int damage)
 {
 	if (is_invincible_state) return;
 
-	--hp;
+	hp-=damage;
+
+	SetState(StateId::Damage);
 }
 
 void Player::Render(ID3D11DeviceContext* device_context)

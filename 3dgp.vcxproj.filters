@@ -258,7 +258,7 @@
     <ClCompile Include="Source\Effects\effect_manager.cpp">
       <Filter>Source\Effects</Filter>
     </ClCompile>
-    <ClCompile Include="Source\System\matrix_converter.cpp">
+    <ClCompile Include="Source\System\math_assist.cpp">
       <Filter>Source\System</Filter>
     </ClCompile>
   </ItemGroup>
@@ -482,7 +482,7 @@
     <ClInclude Include="Source\Effects\effect_manager.h">
       <Filter>Source\Effects</Filter>
     </ClInclude>
-    <ClInclude Include="Source\System\matrix_converter.h">
+    <ClInclude Include="Source\System\math_assist.h">
       <Filter>Source\System</Filter>
     </ClInclude>
   </ItemGroup>

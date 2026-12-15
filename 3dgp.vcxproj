@@ -246,7 +246,7 @@
     <ClCompile Include="Source\System\framebuffer.cpp" />
     <ClCompile Include="Source\System\framework.cpp" />
     <ClCompile Include="Source\System\mathf.cpp" />
-    <ClCompile Include="Source\System\matrix_converter.cpp" />
+    <ClCompile Include="Source\System\math_assist.cpp" />
     <ClCompile Include="ThirdParty\imgui\imgui.cpp" />
     <ClCompile Include="ThirdParty\imgui\imgui_draw.cpp" />
     <ClCompile Include="ThirdParty\imgui\imgui_impl_dx11.cpp" />
@@ -319,7 +319,7 @@
     <ClInclude Include="Source\System\framework.h" />
     <ClInclude Include="Source\System\high_resolution_timer.h" />
     <ClInclude Include="Source\System\mathf.h" />
-    <ClInclude Include="Source\System\matrix_converter.h" />
+    <ClInclude Include="Source\System\math_assist.h" />
     <ClInclude Include="Source\System\misc.h" />
     <ClInclude Include="ThirdParty\imgui\imconfig.h" />
     <ClInclude Include="ThirdParty\imgui\imgui.h" />
